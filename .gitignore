@@ -1,0 +1,8 @@
+.venv/
+__pycache__/
+.pytest_cache/
+# Eigene Scan-Ergebnisse gehören nicht ins Internet
+/*.xml
+/*.csv
+/*.html
+/*.log
