@@ -1,0 +1,810 @@
+[
+  {
+    "titel": "So liest du einen Befehl",
+    "text": "Ein Nmap-Befehl ist wie ein Satz. Hier lernst du die Grammatik.",
+    "befehle": [
+      {
+        "name": "1. Der Bauplan",
+        "beispiel": "nmap -sS -p 80 -T4 192.168.178.20",
+        "text": "Ein Befehl hat drei Teile:\n\n[ nmap ]   [ Optionen ]   [ Ziel ]\n\nWie ein Satz: Wer macht es? Wie macht er es? Bei wem?\n\nnmap ist der Name des Programms. Die Optionen sagen, wie geprüft wird. Das Ziel sagt, welches Gerät dran ist. Dazwischen steht immer ein Leerzeichen."
+      },
+      {
+        "name": "2. Optionen sind Schalter",
+        "beispiel": "nmap -sV --open 192.168.178.20",
+        "text": "Jede Option schaltet etwas ein. Du erkennst sie am Strich davor.\n\nEin Strich (-) steht vor kurzen Namen, zum Beispiel -sV.\nZwei Striche (--) stehen vor langen Namen, zum Beispiel --open.\n\nDie Reihenfolge der Optionen ist fast immer egal."
+      },
+      {
+        "name": "3. Manche Optionen brauchen einen Wert",
+        "beispiel": "nmap -p 22,80 --max-retries 2 192.168.178.20",
+        "text": "Der Wert steht direkt hinter der Option, wie die Menge in einem Kochrezept.\n\n-p 22,80 heißt: nur Tür 22 und Tür 80.\n--max-retries 2 heißt: höchstens zweimal nachfragen.\n\nBei langen Namen geht auch ein Gleichheitszeichen: --max-retries=2. Bei -p darf der Wert direkt dranhängen: -p80."
+      },
+      {
+        "name": "4. Was die Buchstaben bedeuten",
+        "beispiel": "nmap -sS -Pn 192.168.178.20",
+        "text": "Die Buchstaben sind Abkürzungen aus dem Englischen. So merkst du sie dir:\n\n-s… = Scan (Prüfung)\n   -sS = Scan mit SYN\n   -sT = Scan mit TCP-Verbindung\n   -sU = Scan mit UDP\n   -sV = Scan nach Versionen\n   -sC = Scan mit Standard-Skripten\n   -sn = Scan, aber „no ports“ (keine Türen)\n\n-P… = Ping (klingeln)\n   -Pn = „no ping“ (nicht klingeln)\n   -PS = klingeln mit SYN\n\n-o… = Output (Ausgabe in eine Datei)\n   -oN = normaler Text\n   -oX = XML\n\n-p = Ports (Türen)\n-T = Timing (Tempo)\n-O = Operating System (Betriebssystem)\n-v = verbose (gesprächig)"
+      },
+      {
+        "name": "5. Groß und klein ist wichtig",
+        "beispiel": "nmap -sn -n 192.168.178.20",
+        "text": "Nmap unterscheidet große und kleine Buchstaben. Ein falscher Buchstabe bedeutet etwas ganz anderes:\n\n-p = Türen auswählen, aber -P… = klingeln\n-sS = SYN-Scan, aber -sn = nur Geräte finden\n-O = Betriebssystem, aber -o… = Ausgabe speichern"
+      },
+      {
+        "name": "6. So schreibst du ein Ziel",
+        "beispiel": "nmap -sn 192.168.178.0/24",
+        "text": "Ein Gerät: 192.168.178.20\nEin Name: fritz.box\nEin Bereich: 192.168.178.1-50 (die Geräte 1 bis 50)\nEin ganzes Netz: 192.168.178.0/24 (256 Adressen)\nMehrere: mit Leerzeichen dazwischen\n\nDie Zahl nach dem Schrägstrich sagt, wie groß das Netz ist. Je kleiner die Zahl, desto größer das Netz."
+      },
+      {
+        "name": "7. So schreibst du Türen",
+        "beispiel": "nmap -p 22,80,8000-8100 192.168.178.20",
+        "text": "Eine Tür: -p 80\nMehrere: -p 22,80,443\nEin Bereich: -p 1-1000\nAlle: -p-\n\nZwischen die Zahlen kommt ein Komma, aber kein Leerzeichen."
+      },
+      {
+        "name": "8. Selbst einen Befehl bauen",
+        "beispiel": "nmap -sV -p 80 -T4 192.168.178.20",
+        "text": "Stell dir vier Fragen:\n\n1. Wen prüfe ich? Das Ziel.\n2. Welche Türen? Zum Beispiel -p 80.\n3. Was will ich wissen? Zum Beispiel -sV für das Programm.\n4. Wie schnell? Zum Beispiel -T4.\n\nDann setzt du alles zusammen. Das Beispiel heißt übersetzt: „Nmap, schau schnell nach, welches Programm hinter Tür 80 von diesem Gerät läuft.“\n\nIn Netzlupe klickst du die Teile in der Profi-Ansicht zusammen und siehst unten den fertigen Befehl."
+      }
+    ]
+  },
+  {
+    "titel": "Die beliebtesten Befehle",
+    "text": "Fertige Befehle für häufige Aufgaben. Die Adresse passt du an.",
+    "befehle": [
+      {
+        "name": "Wer ist in meinem Netz?",
+        "beispiel": "nmap -sn 192.168.178.0/24",
+        "text": "Der erste Schritt: Zeigt, welche Geräte da sind."
+      },
+      {
+        "name": "Schneller erster Blick",
+        "beispiel": "nmap -F -T4 192.168.178.20",
+        "text": "Prüft die 100 häufigsten Türen. Meist in Sekunden fertig."
+      },
+      {
+        "name": "Was läuft da genau?",
+        "beispiel": "nmap -sV 192.168.178.20",
+        "text": "Zeigt Programme und Versionen. Die brauchst du, um nach Schwachstellen zu suchen."
+      },
+      {
+        "name": "Alles auf einmal",
+        "beispiel": "nmap -A -T4 192.168.178.20",
+        "text": "Der Klassiker: Programme, Betriebssystem, Standard-Skripte und Weg. Ziemlich laut, also leicht zu bemerken."
+      },
+      {
+        "name": "Übungslab, Schritt 1: alle Türen",
+        "beispiel": "nmap -p- -Pn --open --min-rate 1000 -T4 192.168.178.20",
+        "text": "Findet schnell alle offenen TCP-Türen einer Übungsmaschine, zum Beispiel bei TryHackMe."
+      },
+      {
+        "name": "Übungslab, Schritt 2: genau hinsehen",
+        "beispiel": "nmap -p 22,80 -sV -sC -Pn 192.168.178.20",
+        "text": "Schaut sich die gefundenen Türen genau an. Trag bei -p die Nummern aus Schritt 1 ein."
+      },
+      {
+        "name": "Leise UDP-Dienste finden",
+        "beispiel": "nmap -sU --top-ports 20 192.168.178.20",
+        "text": "Viele vergessen UDP. Dieser Befehl prüft die 20 häufigsten UDP-Türen."
+      },
+      {
+        "name": "Webserver ansehen",
+        "beispiel": "nmap -p 80,443,8080 -sV --script http-title,http-headers 192.168.178.20",
+        "text": "Zeigt Überschrift, Programm und Kopfdaten von Webseiten."
+      },
+      {
+        "name": "Windows-Freigaben ansehen",
+        "beispiel": "nmap -p 445 --script smb-protocols,smb2-security-mode 192.168.178.20",
+        "text": "Zeigt, welche SMB-Versionen ein Gerät spricht und wie sie geschützt sind."
+      },
+      {
+        "name": "Bekannte Schwachstellen suchen",
+        "beispiel": "nmap -sV --script vuln 192.168.178.20",
+        "text": "Startet alle Skripte, die nach bekannten Schwachstellen suchen. ⚠ Manche stören das Gerät. Nur im eigenen Netz oder Übungslab."
+      },
+      {
+        "name": "Ergebnis aufheben",
+        "beispiel": "nmap -sV -oA mein-scan 192.168.178.20",
+        "text": "Speichert das Ergebnis in drei Dateien. Die XML-Datei kannst du in Netzlupe öffnen."
+      },
+      {
+        "name": "Nmap beim Arbeiten zusehen",
+        "beispiel": "nmap -p 80 --packet-trace --reason 192.168.178.20",
+        "text": "Zeigt jedes Paket und den Grund für jedes Ergebnis. Der beste Befehl zum Lernen."
+      }
+    ]
+  },
+  {
+    "titel": "Ziele wählen",
+    "text": "Wen soll Nmap prüfen?",
+    "befehle": [
+      {
+        "name": "-iL",
+        "beispiel": "nmap -sn -iL ziele.txt",
+        "profi": "ja"
+      },
+      {
+        "name": "-iR",
+        "profi": "ja"
+      },
+      {
+        "name": "--exclude",
+        "beispiel": "nmap -sn --exclude 192.168.178.5 192.168.178.0/24"
+      },
+      {
+        "name": "--excludefile",
+        "beispiel": "nmap -sn --excludefile ausnahmen.txt 192.168.178.0/24",
+        "profi": "ja"
+      },
+      {
+        "name": "--resolve-all",
+        "beispiel": "nmap --resolve-all fritz.box",
+        "profi": "ja"
+      },
+      {
+        "name": "--unique",
+        "beispiel": "nmap --unique 192.168.178.20 192.168.178.20",
+        "profi": "ja"
+      },
+      {
+        "name": "--randomize-hosts",
+        "beispiel": "nmap -sn --randomize-hosts 192.168.178.0/24",
+        "profi": "ja"
+      },
+      {
+        "name": "-6",
+        "beispiel": "nmap -6 fd00::20"
+      }
+    ]
+  },
+  {
+    "titel": "Geräte finden",
+    "text": "Wer ist da? Hier geht es ums Klingeln, noch nicht um einzelne Türen.",
+    "befehle": [
+      {
+        "name": "-sL",
+        "beispiel": "nmap -sL 192.168.178.0/28"
+      },
+      {
+        "name": "-sn",
+        "beispiel": "nmap -sn 192.168.178.0/24"
+      },
+      {
+        "name": "-Pn",
+        "beispiel": "nmap -Pn 192.168.178.20"
+      },
+      {
+        "name": "-PS",
+        "beispiel": "nmap -sn -PS22,80 192.168.178.20",
+        "profi": "ja"
+      },
+      {
+        "name": "-PA",
+        "beispiel": "nmap -sn -PA80 192.168.178.20",
+        "profi": "ja"
+      },
+      {
+        "name": "-PU",
+        "beispiel": "nmap -sn -PU53 192.168.178.20",
+        "profi": "ja"
+      },
+      {
+        "name": "-PY",
+        "beispiel": "nmap -sn -PY80 192.168.178.20",
+        "profi": "ja"
+      },
+      {
+        "name": "-PE",
+        "beispiel": "nmap -sn -PE 192.168.178.20",
+        "profi": "ja"
+      },
+      {
+        "name": "-PP",
+        "beispiel": "nmap -sn -PP 192.168.178.20",
+        "profi": "ja"
+      },
+      {
+        "name": "-PM",
+        "beispiel": "nmap -sn -PM 192.168.178.20",
+        "profi": "ja"
+      },
+      {
+        "name": "-PO",
+        "beispiel": "nmap -sn -PO 192.168.178.20",
+        "profi": "ja"
+      },
+      {
+        "name": "--disable-arp-ping",
+        "beispiel": "nmap -sn --disable-arp-ping 192.168.178.20",
+        "profi": "ja"
+      },
+      {
+        "name": "--discovery-ignore-rst",
+        "beispiel": "nmap -sn --discovery-ignore-rst 192.168.178.20",
+        "profi": "ja"
+      },
+      {
+        "name": "-n",
+        "beispiel": "nmap -sn -n 192.168.178.0/24"
+      },
+      {
+        "name": "-R",
+        "beispiel": "nmap -sn -R 192.168.178.0/24",
+        "profi": "ja"
+      },
+      {
+        "name": "--dns-servers",
+        "beispiel": "nmap -sn --dns-servers 192.168.178.1 192.168.178.0/24",
+        "profi": "ja"
+      },
+      {
+        "name": "--system-dns",
+        "beispiel": "nmap -sn --system-dns 192.168.178.0/24",
+        "profi": "ja"
+      },
+      {
+        "name": "--traceroute",
+        "beispiel": "nmap -sn --traceroute 192.168.178.20"
+      }
+    ]
+  },
+  {
+    "titel": "Scanarten: Wie klopft Nmap an?",
+    "text": "Am wichtigsten sind -sT, -sS und -sU. Die anderen sind Spezialwerkzeuge für Übungslabs.",
+    "befehle": [
+      {
+        "name": "-sT",
+        "beispiel": "nmap -sT 192.168.178.20"
+      },
+      {
+        "name": "-sS",
+        "beispiel": "nmap -sS 192.168.178.20"
+      },
+      {
+        "name": "-sU",
+        "beispiel": "nmap -sU --top-ports 20 192.168.178.20"
+      },
+      {
+        "name": "-sA",
+        "beispiel": "nmap -sA 192.168.178.20",
+        "profi": "ja"
+      },
+      {
+        "name": "-sW",
+        "beispiel": "nmap -sW 192.168.178.20",
+        "profi": "ja"
+      },
+      {
+        "name": "-sM",
+        "beispiel": "nmap -sM 192.168.178.20",
+        "profi": "ja"
+      },
+      {
+        "name": "-sN",
+        "beispiel": "nmap -sN 192.168.178.20",
+        "profi": "ja"
+      },
+      {
+        "name": "-sF",
+        "beispiel": "nmap -sF 192.168.178.20",
+        "profi": "ja"
+      },
+      {
+        "name": "-sX",
+        "beispiel": "nmap -sX 192.168.178.20",
+        "profi": "ja"
+      },
+      {
+        "name": "--scanflags",
+        "beispiel": "nmap --scanflags SYNFIN 192.168.178.20",
+        "profi": "ja"
+      },
+      {
+        "name": "-sI",
+        "beispiel": "nmap -Pn -sI 192.168.178.9 192.168.178.20",
+        "profi": "ja"
+      },
+      {
+        "name": "-sY",
+        "beispiel": "nmap -sY 192.168.178.20",
+        "profi": "ja"
+      },
+      {
+        "name": "-sZ",
+        "beispiel": "nmap -sZ 192.168.178.20",
+        "profi": "ja"
+      },
+      {
+        "name": "-sO",
+        "beispiel": "nmap -sO 192.168.178.20",
+        "profi": "ja"
+      },
+      {
+        "name": "-b",
+        "beispiel": "nmap -Pn -b 192.168.178.9 192.168.178.20",
+        "profi": "ja"
+      }
+    ]
+  },
+  {
+    "titel": "Türen (Ports) auswählen",
+    "text": "Jedes Gerät hat 65.535 Türen für TCP und noch einmal so viele für UDP. Hier sagst du, welche geprüft werden.",
+    "befehle": [
+      {
+        "name": "-p",
+        "beispiel": "nmap -p 22,80,8000-8100 192.168.178.20"
+      },
+      {
+        "name": "-p-",
+        "beispiel": "nmap -p- 192.168.178.20"
+      },
+      {
+        "name": "-F",
+        "beispiel": "nmap -F 192.168.178.20"
+      },
+      {
+        "name": "--top-ports",
+        "beispiel": "nmap --top-ports 200 192.168.178.20"
+      },
+      {
+        "name": "--port-ratio",
+        "beispiel": "nmap --port-ratio 0.1 192.168.178.20",
+        "profi": "ja"
+      },
+      {
+        "name": "--exclude-ports",
+        "beispiel": "nmap --exclude-ports 80 192.168.178.20",
+        "profi": "ja"
+      },
+      {
+        "name": "-r",
+        "beispiel": "nmap -r 192.168.178.20",
+        "profi": "ja"
+      }
+    ]
+  },
+  {
+    "titel": "Programme und Versionen erkennen",
+    "text": "Was läuft hinter der offenen Tür?",
+    "befehle": [
+      {
+        "name": "-sV",
+        "beispiel": "nmap -sV 192.168.178.20"
+      },
+      {
+        "name": "--version-intensity",
+        "beispiel": "nmap -sV --version-intensity 5 192.168.178.20"
+      },
+      {
+        "name": "--version-light",
+        "beispiel": "nmap -sV --version-light 192.168.178.20"
+      },
+      {
+        "name": "--version-all",
+        "beispiel": "nmap -sV --version-all 192.168.178.20",
+        "profi": "ja"
+      },
+      {
+        "name": "--version-trace",
+        "beispiel": "nmap -sV --version-trace 192.168.178.20",
+        "profi": "ja"
+      },
+      {
+        "name": "--allports",
+        "beispiel": "nmap -sV --allports 192.168.178.20",
+        "profi": "ja"
+      }
+    ]
+  },
+  {
+    "titel": "Skripte (NSE)",
+    "text": "Kleine Zusatzprogramme, die etwas Bestimmtes prüfen.",
+    "befehle": [
+      {
+        "name": "-sC",
+        "beispiel": "nmap -sC 192.168.178.20"
+      },
+      {
+        "name": "--script",
+        "beispiel": "nmap -p 80 --script http-title 192.168.178.20"
+      },
+      {
+        "name": "--script-args",
+        "beispiel": "nmap -p 80 --script http-title --script-args http.useragent=Test 192.168.178.20",
+        "profi": "ja"
+      },
+      {
+        "name": "--script-args-file",
+        "beispiel": "nmap -sC --script-args-file werte.txt 192.168.178.20",
+        "profi": "ja"
+      },
+      {
+        "name": "--script-help",
+        "beispiel": "nmap --script-help http-title"
+      },
+      {
+        "name": "--script-trace",
+        "beispiel": "nmap -p 80 --script http-title --script-trace 192.168.178.20",
+        "profi": "ja"
+      },
+      {
+        "name": "--script-timeout",
+        "beispiel": "nmap -sC --script-timeout 30s 192.168.178.20",
+        "profi": "ja"
+      },
+      {
+        "name": "--script-updatedb",
+        "beispiel": "nmap --script-updatedb",
+        "profi": "ja"
+      }
+    ]
+  },
+  {
+    "titel": "Betriebssystem erkennen",
+    "text": "Ist es Windows, Linux oder etwas anderes? Das ist immer eine Vermutung.",
+    "befehle": [
+      {
+        "name": "-O",
+        "beispiel": "nmap -O 192.168.178.20"
+      },
+      {
+        "name": "--osscan-limit",
+        "beispiel": "nmap -O --osscan-limit 192.168.178.20",
+        "profi": "ja"
+      },
+      {
+        "name": "--osscan-guess",
+        "beispiel": "nmap -O --osscan-guess 192.168.178.20"
+      },
+      {
+        "name": "--fuzzy",
+        "beispiel": "nmap -O --fuzzy 192.168.178.20",
+        "profi": "ja"
+      },
+      {
+        "name": "--max-os-tries",
+        "beispiel": "nmap -O --max-os-tries 2 192.168.178.20",
+        "profi": "ja"
+      },
+      {
+        "name": "-A",
+        "beispiel": "nmap -A 192.168.178.20"
+      }
+    ]
+  },
+  {
+    "titel": "Tempo",
+    "text": "Meistens reicht -T4. Die anderen Optionen sind zum Feineinstellen. Zeiten schreibst du so: 500ms, 30s, 5m oder 1h.",
+    "befehle": [
+      {
+        "name": "-T0",
+        "beispiel": "nmap -T0 192.168.178.20",
+        "profi": "ja"
+      },
+      {
+        "name": "-T1",
+        "beispiel": "nmap -T1 192.168.178.20",
+        "profi": "ja"
+      },
+      {
+        "name": "-T2",
+        "beispiel": "nmap -T2 192.168.178.20",
+        "profi": "ja"
+      },
+      {
+        "name": "-T3",
+        "beispiel": "nmap -T3 192.168.178.20"
+      },
+      {
+        "name": "-T4",
+        "beispiel": "nmap -T4 192.168.178.20"
+      },
+      {
+        "name": "-T5",
+        "beispiel": "nmap -T5 192.168.178.20",
+        "profi": "ja"
+      },
+      {
+        "name": "--min-rate",
+        "beispiel": "nmap --min-rate 1000 192.168.178.20"
+      },
+      {
+        "name": "--max-rate",
+        "beispiel": "nmap --max-rate 50 192.168.178.20",
+        "profi": "ja"
+      },
+      {
+        "name": "--max-retries",
+        "beispiel": "nmap --max-retries 2 192.168.178.20"
+      },
+      {
+        "name": "--host-timeout",
+        "beispiel": "nmap --host-timeout 5m 192.168.178.20"
+      },
+      {
+        "name": "--scan-delay",
+        "beispiel": "nmap --scan-delay 1s 192.168.178.20",
+        "profi": "ja"
+      },
+      {
+        "name": "--max-scan-delay",
+        "beispiel": "nmap --max-scan-delay 10ms 192.168.178.20",
+        "profi": "ja"
+      },
+      {
+        "name": "--min-hostgroup",
+        "beispiel": "nmap --min-hostgroup 16 192.168.178.0/24",
+        "profi": "ja"
+      },
+      {
+        "name": "--max-hostgroup",
+        "beispiel": "nmap --max-hostgroup 16 192.168.178.0/24",
+        "profi": "ja"
+      },
+      {
+        "name": "--min-parallelism",
+        "beispiel": "nmap --min-parallelism 10 192.168.178.20",
+        "profi": "ja"
+      },
+      {
+        "name": "--max-parallelism",
+        "beispiel": "nmap --max-parallelism 1 192.168.178.20",
+        "profi": "ja"
+      },
+      {
+        "name": "--min-rtt-timeout",
+        "beispiel": "nmap --min-rtt-timeout 100ms 192.168.178.20",
+        "profi": "ja"
+      },
+      {
+        "name": "--max-rtt-timeout",
+        "beispiel": "nmap --max-rtt-timeout 500ms 192.168.178.20",
+        "profi": "ja"
+      },
+      {
+        "name": "--initial-rtt-timeout",
+        "beispiel": "nmap --initial-rtt-timeout 250ms 192.168.178.20",
+        "profi": "ja"
+      },
+      {
+        "name": "--defeat-rst-ratelimit",
+        "beispiel": "nmap --defeat-rst-ratelimit 192.168.178.20",
+        "profi": "ja"
+      },
+      {
+        "name": "--defeat-icmp-ratelimit",
+        "beispiel": "nmap -sU --defeat-icmp-ratelimit 192.168.178.20",
+        "profi": "ja"
+      },
+      {
+        "name": "--nsock-engine",
+        "beispiel": "nmap --nsock-engine poll 192.168.178.20",
+        "profi": "ja"
+      }
+    ]
+  },
+  {
+    "titel": "Firewalls testen und Absender ändern",
+    "text": "⚠ Damit testet man, ob eine Firewall gut aufpasst. Nimm das nur im eigenen Netz oder im Übungslab.",
+    "befehle": [
+      {
+        "name": "-f",
+        "beispiel": "nmap -f 192.168.178.20"
+      },
+      {
+        "name": "--mtu",
+        "beispiel": "nmap --mtu 24 192.168.178.20",
+        "profi": "ja"
+      },
+      {
+        "name": "-D",
+        "beispiel": "nmap -D 192.168.178.9,ME 192.168.178.20",
+        "profi": "ja"
+      },
+      {
+        "name": "-S",
+        "beispiel": "nmap -Pn -e eth0 -S 192.168.178.9 192.168.178.20",
+        "profi": "ja"
+      },
+      {
+        "name": "-e",
+        "beispiel": "nmap -e eth0 192.168.178.20",
+        "profi": "ja"
+      },
+      {
+        "name": "-g",
+        "beispiel": "nmap -g 53 192.168.178.20",
+        "profi": "ja"
+      },
+      {
+        "name": "--source-port",
+        "beispiel": "nmap --source-port 53 192.168.178.20",
+        "profi": "ja"
+      },
+      {
+        "name": "--proxies",
+        "beispiel": "nmap -sT --proxies socks4://192.168.178.9:1080 192.168.178.20",
+        "profi": "ja"
+      },
+      {
+        "name": "--data",
+        "beispiel": "nmap --data 0xdeadbeef 192.168.178.20",
+        "profi": "ja"
+      },
+      {
+        "name": "--data-string",
+        "beispiel": "nmap --data-string Hallo 192.168.178.20",
+        "profi": "ja"
+      },
+      {
+        "name": "--data-length",
+        "beispiel": "nmap --data-length 25 192.168.178.20",
+        "profi": "ja"
+      },
+      {
+        "name": "--ip-options",
+        "beispiel": "nmap --ip-options R 192.168.178.20",
+        "profi": "ja"
+      },
+      {
+        "name": "--ttl",
+        "beispiel": "nmap --ttl 64 192.168.178.20",
+        "profi": "ja"
+      },
+      {
+        "name": "--spoof-mac",
+        "beispiel": "nmap --spoof-mac 0 192.168.178.20",
+        "profi": "ja"
+      },
+      {
+        "name": "--badsum",
+        "beispiel": "nmap --badsum 192.168.178.20",
+        "profi": "ja"
+      },
+      {
+        "name": "--adler32",
+        "beispiel": "nmap -sY --adler32 192.168.178.20",
+        "profi": "ja"
+      }
+    ]
+  },
+  {
+    "titel": "Ausgabe und Speichern",
+    "text": "Was zeigt Nmap an, und wohin schreibt es das Ergebnis? In Netzlupe sind -oX, -oA und --resume gesperrt, weil die App die Ausgabe selbst braucht. Im Terminal kannst du sie nutzen.",
+    "befehle": [
+      {
+        "name": "-oN",
+        "beispiel": "nmap -oN ergebnis.txt 192.168.178.20"
+      },
+      {
+        "name": "-oX",
+        "beispiel": "nmap -oX ergebnis.xml 192.168.178.20"
+      },
+      {
+        "name": "-oG",
+        "beispiel": "nmap -oG ergebnis.gnmap 192.168.178.20",
+        "profi": "ja"
+      },
+      {
+        "name": "-oS",
+        "beispiel": "nmap -oS spass.txt 192.168.178.20",
+        "profi": "ja"
+      },
+      {
+        "name": "-oA",
+        "beispiel": "nmap -oA ergebnis 192.168.178.20"
+      },
+      {
+        "name": "--append-output",
+        "beispiel": "nmap -oN ergebnis.txt --append-output 192.168.178.20",
+        "profi": "ja"
+      },
+      {
+        "name": "--resume",
+        "beispiel": "nmap --resume ergebnis.txt",
+        "profi": "ja"
+      },
+      {
+        "name": "-v",
+        "beispiel": "nmap -v 192.168.178.20"
+      },
+      {
+        "name": "-d",
+        "beispiel": "nmap -d 192.168.178.20",
+        "profi": "ja"
+      },
+      {
+        "name": "--reason",
+        "beispiel": "nmap --reason 192.168.178.20"
+      },
+      {
+        "name": "--open",
+        "beispiel": "nmap --open 192.168.178.20"
+      },
+      {
+        "name": "--packet-trace",
+        "beispiel": "nmap -p 80 --packet-trace 192.168.178.20"
+      },
+      {
+        "name": "--stats-every",
+        "beispiel": "nmap --stats-every 5s 192.168.178.20",
+        "profi": "ja"
+      },
+      {
+        "name": "--iflist",
+        "beispiel": "nmap --iflist"
+      },
+      {
+        "name": "--noninteractive",
+        "beispiel": "nmap --noninteractive 192.168.178.20",
+        "profi": "ja"
+      },
+      {
+        "name": "--stylesheet",
+        "beispiel": "nmap -oX ergebnis.xml --stylesheet nmap.xsl 192.168.178.20",
+        "profi": "ja"
+      },
+      {
+        "name": "--webxml",
+        "beispiel": "nmap -oX ergebnis.xml --webxml 192.168.178.20",
+        "profi": "ja"
+      },
+      {
+        "name": "--no-stylesheet",
+        "beispiel": "nmap -oX ergebnis.xml --no-stylesheet 192.168.178.20",
+        "profi": "ja"
+      }
+    ]
+  },
+  {
+    "titel": "Sonstiges",
+    "text": "Hilfe, Version und Spezialfälle.",
+    "befehle": [
+      {
+        "name": "-h",
+        "beispiel": "nmap -h"
+      },
+      {
+        "name": "-V",
+        "beispiel": "nmap -V"
+      },
+      {
+        "name": "--datadir",
+        "beispiel": "nmap --datadir daten 192.168.178.20",
+        "profi": "ja"
+      },
+      {
+        "name": "--servicedb",
+        "beispiel": "nmap --servicedb dienste.txt 192.168.178.20",
+        "profi": "ja"
+      },
+      {
+        "name": "--versiondb",
+        "beispiel": "nmap -sV --versiondb fragen.txt 192.168.178.20",
+        "profi": "ja"
+      },
+      {
+        "name": "--send-eth",
+        "beispiel": "nmap --send-eth 192.168.178.20",
+        "profi": "ja"
+      },
+      {
+        "name": "--send-ip",
+        "beispiel": "nmap --send-ip 192.168.178.20",
+        "profi": "ja"
+      },
+      {
+        "name": "--privileged",
+        "beispiel": "nmap --privileged 192.168.178.20",
+        "profi": "ja"
+      },
+      {
+        "name": "--unprivileged",
+        "beispiel": "nmap --unprivileged 192.168.178.20",
+        "profi": "ja"
+      },
+      {
+        "name": "--release-memory",
+        "beispiel": "nmap --release-memory 192.168.178.20",
+        "profi": "ja"
+      }
+    ]
+  }
+]

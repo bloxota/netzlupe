@@ -1,0 +1,32 @@
+{
+  "name_unbekannt": "Name unbekannt",
+  "nur_direkt": "nur im direkt verbundenen Netz",
+  "adressen_leer": "Keine aktive Netzwerkadresse gefunden. Prüfe WLAN oder Netzwerkkabel.",
+  "adressen_da": "Ja. Diese Anschlüsse haben eine Adresse:\n{liste}\nOb das Internet geht, zeigt das nicht.",
+  "test_ok": "Ja. Dein PC konnte sich mit sich selbst verbinden. WLAN und Internet wurden nicht geprüft.",
+  "test_fehler": "Die Verbindung auf diesem PC hat nicht geklappt. Über das Internet sagt das nichts aus.",
+  "test_ende": "Selbsttest beendet.",
+  "titel": "Mein PC · Lokale Prüfungen",
+  "adressen_knopf": "Hat mein PC eine Netzwerkadresse?",
+  "test_knopf": "Funktioniert die Verbindung auf meinem PC?",
+  "test_text": "Der PC verbindet sich kurz mit sich selbst. Kein anderes Gerät wird angesprochen.",
+  "test_laeuft": "Der PC prüft die Verbindung zu sich selbst …",
+  "programme_titel": "Welche Programme warten auf meinem PC auf Verbindungen?",
+  "programme_text": "Die App liest nur eine Liste von Windows. Sie sendet keine Anfragen.",
+  "liste_knopf": "Liste auf diesem PC lesen",
+  "nur_lokal": "Nur auf diesem PC (Loopback)",
+  "spalten": [
+    "Programm",
+    "TCP-Port",
+    "Bindung",
+    "Adresse",
+    "PID"
+  ],
+  "bindung_text": "„Nur hier“ heißt: Über diese Adresse kommt kein anderes Gerät an das Programm. Bei den anderen entscheidet zum Beispiel die Firewall.",
+  "nur_windows": "Diese lokale Prüfung gibt es für Windows.",
+  "liste_laeuft": "Windows stellt die Liste zusammen …",
+  "liste_fehler": "Die Liste konnte nicht gelesen werden. Versuche es später noch einmal.",
+  "anzahl": "Angezeigte Adressen und Ports: {sichtbar} von {alle}.",
+  "nur_hier": "Nur hier",
+  "andere": "Andere Bindung"
+}

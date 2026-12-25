@@ -1,0 +1,54 @@
+/* Aussehen der App. Farben kommen aus palette(), so passt alles zu hell und dunkel. */
+* { font-size: 10.5pt; }
+#titel { font-size: 18pt; font-weight: 600; }
+#ueberschrift { font-size: 14pt; font-weight: 600; }
+#schritt { font-size: 11pt; font-weight: 600; }
+#hilfe { padding: 12px; }
+#ausgabe { font-family: Consolas, Menlo, "DejaVu Sans Mono", monospace; font-size: 9.5pt; border: 1px solid palette(mid); border-radius: 8px; }
+#hinweis { background: palette(alternate-base); border: 1px solid palette(mid); border-radius: 8px; }
+
+QPushButton { min-height: 20px; padding: 7px 14px; border: 1px solid palette(mid); border-radius: 8px; background: palette(base); }
+QPushButton:hover, QPushButton:focus { border-color: palette(highlight); }
+QPushButton:checked { padding: 6px 3px; border: 2px solid palette(highlight); font-weight: 600; }
+#ecke { padding: 2px 12px; }
+#tuer { min-width: 46px; min-height: 50px; padding: 3px; border-radius: 0; border-top-left-radius: 12px; border-top-right-radius: 12px; font-weight: 600; }
+
+QPushButton:disabled { color: palette(mid); }
+QPushButton#wichtig { background: palette(highlight); color: palette(highlighted-text); font-weight: 600; min-width: 90px; }
+QPushButton#wichtig:disabled { background: palette(button); color: palette(mid); }
+
+QLineEdit { padding: 7px; border: 1px solid palette(mid); border-radius: 8px; background: palette(base); }
+QLineEdit:focus { border-color: palette(highlight); }
+QComboBox { min-height: 34px; }
+QComboBox QLineEdit { border: none; padding: 2px; }
+QTableView, QListWidget, QScrollArea { border: 1px solid palette(mid); border-radius: 8px; background: palette(base); }
+#details > QWidget > QWidget, #hilfe { background: palette(base); }
+QScrollArea#flaeche { border: none; background: palette(window); }
+QTableView::item { padding: 0 8px; border: none; }
+QTableView::item:selected { background: palette(highlight); color: palette(highlighted-text); }
+QHeaderView, QHeaderView::section { background: palette(base); }
+QHeaderView::section { padding: 7px 8px; border: none; border-bottom: 1px solid palette(mid); font-weight: 600; }
+QSplitter::handle { background: palette(mid); margin: 2px; border-radius: 2px; }
+QSplitter::handle:horizontal { width: 9px; }
+QSplitter::handle:vertical { height: 9px; }
+QSplitter::handle:hover { background: palette(highlight); }
+#kontext { background: palette(alternate-base); padding: 9px; border-left: 4px solid palette(highlight); }
+#lesetext { font-size: 13pt; }
+#begriff { padding: 5px 8px; border-radius: 12px; }
+QPushButton[kopf="true"] { padding: 5px 6px; min-width: 0px; }
+QPushButton:focus { border: 2px solid palette(highlight); }
+QTabWidget::pane { border: none; }
+QProgressBar { min-width: 200px; text-align: center; }
+QPushButton#kachel { text-align: left; padding: 9px 13px; }
+QPushButton#kachel:checked { background: palette(alternate-base); border-left: 5px solid palette(highlight); }
+QComboBox#ziel { border: 2px solid palette(highlight); border-radius: 7px; padding: 3px 6px; background: palette(base); }
+QPushButton#leise { border: 1px solid transparent; background: transparent; color: palette(link); text-align: left; padding: 6px 8px; }
+QPushButton#leise:hover, QPushButton#leise:focus { border-color: palette(highlight); }
+#links { border-top-right-radius: 0; border-bottom-right-radius: 0; border-right: none; }
+#rechts { border-top-left-radius: 0; border-bottom-left-radius: 0; }
+QPushButton#links, QPushButton#rechts { padding: 5px 12px; }
+QPushButton#links:checked, QPushButton#rechts:checked { background: palette(highlight); color: palette(highlighted-text); border: 1px solid palette(highlight); font-weight: 600; }
+QPushButton#stern { font-size: 15pt; padding: 3px 11px; }
+QPushButton#leise:checked { font-weight: normal; border: 1px solid transparent; padding: 6px 8px; }
+QListWidget::item { padding: 6px 8px; }
+QListWidget::item:selected { background: palette(highlight); color: palette(highlighted-text); }

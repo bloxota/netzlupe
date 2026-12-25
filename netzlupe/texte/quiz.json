@@ -1,0 +1,92 @@
+[
+  {
+    "frage": "Womit kann man einen Port vergleichen?",
+    "antworten": [
+      "Mit einer Tür an einem Haus",
+      "Mit einem Passwort",
+      "Mit einem Kabel"
+    ],
+    "erklaerung": "Das Gerät ist das Haus. Hinter jeder offenen Tür wartet ein Dienst."
+  },
+  {
+    "frage": "Was heißt: Ein Port ist offen?",
+    "antworten": [
+      "Ein Programm nimmt dort Anfragen an",
+      "Das Gerät wurde gehackt",
+      "Das Gerät ist kaputt"
+    ],
+    "erklaerung": "Offen ist oft ganz normal. Eine Webseite braucht zum Beispiel eine offene Tür."
+  },
+  {
+    "frage": "Welche Geräte darfst du prüfen?",
+    "antworten": [
+      "Eigene und solche mit Erlaubnis",
+      "Alle, die ich finde",
+      "Nur fremde"
+    ],
+    "erklaerung": "Frag immer vorher, wenn dir ein Gerät nicht gehört. In Übungslabs hast du die Erlaubnis."
+  },
+  {
+    "frage": "Was läuft oft hinter Port 443?",
+    "antworten": [
+      "Eine verschlüsselte Webseite",
+      "Ein Drucker",
+      "Ein Spiel"
+    ],
+    "erklaerung": "443 steht für HTTPS. Das S bedeutet: Die Verbindung ist verschlüsselt."
+  },
+  {
+    "frage": "Wozu dient eine IP-Adresse?",
+    "antworten": [
+      "Sie führt zum Gerät, wie eine Anschrift",
+      "Sie ist ein geheimes Passwort",
+      "Sie zeigt den Akkustand"
+    ],
+    "erklaerung": "Ohne Adresse wüsste das Netz nicht, wohin ein Datenpaket soll."
+  },
+  {
+    "frage": "Netzlupe findet dein Gerät nicht, obwohl es an ist. Was hilft?",
+    "antworten": [
+      "Ohne Ping prüfen",
+      "Den Computer neu kaufen",
+      "Das Passwort ändern"
+    ],
+    "erklaerung": "Manche Geräte antworten nicht auf den ersten Ruf. In der einfachen Ansicht heißt das „Versteckt sich das Gerät?“."
+  },
+  {
+    "frage": "Was ist eine CVE?",
+    "antworten": [
+      "Eine Nummer für eine bekannte Schwachstelle",
+      "Ein Virus",
+      "Ein Netzwerkkabel"
+    ],
+    "erklaerung": "So wissen alle, über welche Schwachstelle gerade gesprochen wird."
+  },
+  {
+    "frage": "Die Suche zeigt eine Schwachstelle für dein Programm. Was heißt das?",
+    "antworten": [
+      "Es ist ein Hinweis, den ich nachprüfe",
+      "Ich wurde sicher angegriffen",
+      "Es ist immer ein Irrtum"
+    ],
+    "erklaerung": "Vielleicht passt die Version nicht oder der Fehler ist schon repariert."
+  },
+  {
+    "frage": "Was schützt deine Geräte am besten?",
+    "antworten": [
+      "Updates und gute Passwörter",
+      "Ein hellerer Bildschirm",
+      "Ein lauter Lüfter"
+    ],
+    "erklaerung": "Updates schließen bekannte Lücken. Gute Passwörter halten Fremde draußen."
+  },
+  {
+    "frage": "Warum prüft man Telnet (Port 23) genauer?",
+    "antworten": [
+      "Es überträgt auch Passwörter unverschlüsselt",
+      "Es ist besonders neu",
+      "Es verbraucht viel Strom"
+    ],
+    "erklaerung": "Besser ist SSH. Es macht fast dasselbe, aber verschlüsselt."
+  }
+]

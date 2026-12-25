@@ -1,0 +1,9 @@
+{
+  "Gerät": "Dein Handy und der Drucker sind zwei Häuser im selben Netz.",
+  "IP-Adresse": "Ein Brief braucht eine Anschrift. Im Netz führt die IP-Adresse zum Gerät. Sie kann sich ändern.",
+  "Port": "Du möchtest die Webseite des Routers sehen. Die Adresse führt zum Router, Port 443 oft zu seiner Webseite.",
+  "Dienst": "Ein Druckdienst nimmt Druckaufträge an. Die Portnummer sagt dir, an welcher Tür du ihn erreichen kannst.",
+  "Offen": "Der Drucker kann antworten und trotzdem ein Passwort verlangen. Offen heißt weder gefährlich noch sicher.",
+  "Gefiltert": "Bei „offen oder gefiltert“ kann auch ein offener Dienst schweigen. Die Prüfung kann beides nicht unterscheiden.",
+  "Erkannt oder vermutet": "Hinter Tür 80 steckt oft eine Webseite. Antwortet dort ein anderer Dienst, zählt seine Antwort mehr als die Nummer."
+}

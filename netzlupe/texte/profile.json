@@ -1,0 +1,351 @@
+[
+  {
+    "id": "geraete",
+    "titel": "Geräte in meinem WLAN finden",
+    "satz": "Die App ruft einmal in dein Netz: „Wer ist da?“ Und sie merkt sich, wer antwortet.",
+    "wann": "Gut für den ersten Überblick, wenn du die Adressen noch nicht kennst.",
+    "dauer_geraet": "Dauert nur ein paar Sekunden.",
+    "dauer_netz": "Dauert meist unter einer Minute.",
+    "argumente": [
+      "-sn"
+    ],
+    "frage": "Welche Geräte melden sich?",
+    "erwartung": "Du siehst ihre Adressen und manchmal Namen. Schlafende Geräte können fehlen. Türen werden dabei nicht geprüft.",
+    "rueckblick": "Die App hat nach Geräten gesucht. Schlafende Geräte können fehlen.",
+    "kachel": "Wer ist im WLAN?",
+    "kurz": "Geräte und Adressen finden",
+    "bild": "📡"
+  },
+  {
+    "id": "schnell",
+    "titel": "Schnell prüfen",
+    "satz": "Die App klopft an die 100 häufigsten Türen (Ports) und schaut, welche offen sind.",
+    "wann": "Gut, wenn du bei einem Gerät schnell wissen willst, ob etwas auffällt.",
+    "dauer_geraet": "Dauert meist unter einer Minute.",
+    "dauer_netz": "Dauert ein paar Minuten.",
+    "argumente": [
+      "-F",
+      "-T4"
+    ],
+    "frage": "Welche häufigen Türen sind erreichbar?",
+    "erwartung": "Du siehst offene Türen unter den 100 häufigsten TCP-Ports. Seltene Türen können fehlen.",
+    "rueckblick": "Geprüft wurden die 100 häufigsten TCP-Türen. Seltene Türen können fehlen.",
+    "kachel": "Was fällt sofort auf?",
+    "kurz": "100 häufige Türen prüfen",
+    "bild": "⚡"
+  },
+  {
+    "id": "gruendlich",
+    "titel": "Gründlich prüfen",
+    "satz": "Die App klopft an alle 65.535 Türen (Ports). So findet sie auch seltene.",
+    "wann": "Gut, wenn du bei einem Gerät auch seltene TCP-Türen finden willst.",
+    "dauer_geraet": "Dauert ein paar Minuten, manchmal viel länger.",
+    "dauer_netz": "Das kann bei einem ganzen Netz Stunden dauern. Nimm lieber ein einzelnes Gerät.",
+    "argumente": [
+      "-p-",
+      "-T4"
+    ],
+    "frage": "Welche TCP-Türen sind offen?",
+    "erwartung": "Du siehst auch seltene offene TCP-Ports. Über UDP sagt diese Prüfung nichts aus.",
+    "rueckblick": "Die Prüfung umfasst alle 65.535 TCP-Türen. UDP wurde nicht geprüft.",
+    "kachel": "Gibt es seltene Türen?",
+    "kurz": "Alle TCP-Türen prüfen",
+    "bild": "🚪"
+  },
+  {
+    "id": "programme",
+    "titel": "Welche Programme laufen da?",
+    "satz": "Die App klopft an 1000 häufige Türen (Ports) und fragt hinter den offenen nach: „Welches Programm bist du, und welche Version?“",
+    "wann": "Gut, wenn du wissen willst, ob ein Programm alt ist und ein Update braucht.",
+    "dauer_geraet": "Dauert ein paar Minuten.",
+    "dauer_netz": "Dauert bei einem ganzen Netz oft über 15 Minuten.",
+    "argumente": [
+      "-sV",
+      "-T4"
+    ],
+    "frage": "Welche Programme antworten?",
+    "erwartung": "Du siehst Namen und manchmal Versionen. Manche Programme verraten beides nicht.",
+    "rueckblick": "Die App hat nach Programmen gefragt. Manche verraten ihre Version nicht.",
+    "kachel": "Welche Programme laufen da?",
+    "kurz": "Namen und Versionen suchen",
+    "bild": "🧩"
+  },
+  {
+    "id": "geraetetyp",
+    "titel": "Was für ein Gerät ist das?",
+    "satz": "Die App schaut, wie das Gerät antwortet, und schätzt daraus, ob es zum Beispiel Windows oder Linux nutzt.",
+    "wann": "Gut, wenn du ein Gerät in der Liste nicht erkennst.",
+    "dauer_geraet": "Dauert ungefähr eine Minute.",
+    "dauer_netz": "Dauert bei einem ganzen Netz oft über 10 Minuten.",
+    "argumente": [
+      "-O",
+      "--osscan-guess",
+      "-T4"
+    ],
+    "frage": "Welches Betriebssystem könnte das Gerät haben?",
+    "erwartung": "Du bekommst eine Schätzung, wenn genug Antworten vorliegen. Das genaue Modell kann unbekannt bleiben.",
+    "rueckblick": "Das Betriebssystem wird aus Antworten geschätzt. Das Modell bleibt ungewiss.",
+    "kachel": "Was für ein Gerät ist das?",
+    "kurz": "Das Betriebssystem schätzen",
+    "bild": "💻"
+  },
+  {
+    "id": "fernsteuerung",
+    "titel": "Ist Fernsteuerung an?",
+    "satz": "Die App schaut nach Türen, durch die man ein Gerät von einem anderen Computer aus bedienen kann.",
+    "wann": "Gut, um Fernsteuerungen zu finden, die niemand braucht. Die schaltest du besser ab.",
+    "dauer_geraet": "Dauert nur ein paar Sekunden.",
+    "dauer_netz": "Dauert meist ein, zwei Minuten.",
+    "argumente": [
+      "-p",
+      "22,23,3389,5555,5900",
+      "-T4"
+    ],
+    "frage": "Gibt es Hinweise auf Fernsteuerung?",
+    "erwartung": "Du siehst passende Türen. Ob jemand das Gerät wirklich steuern kann, bleibt unklar.",
+    "rueckblick": "Die App hat typische Türen für Fernsteuerung geprüft. Eine offene Tür beweist keinen Zugriff.",
+    "kachel": "Ist Fernsteuerung möglich?",
+    "kurz": "Nach passenden Türen schauen",
+    "bild": "🕹️"
+  },
+  {
+    "id": "ordner",
+    "titel": "Werden Ordner geteilt?",
+    "satz": "Die App schaut, welche Geräte Dateien im Netz anbieten könnten, zum Beispiel ein Computer oder eine Netzwerk-Festplatte. Die Dateien selbst öffnet sie nicht.",
+    "wann": "Gut, wenn du wissen willst, wo in deinem Netz Dateien geteilt werden.",
+    "dauer_geraet": "Dauert nur ein paar Sekunden.",
+    "dauer_netz": "Dauert meist ein, zwei Minuten.",
+    "argumente": [
+      "-p",
+      "21,139,445",
+      "-T4"
+    ],
+    "frage": "Könnte das Gerät Dateien teilen?",
+    "erwartung": "Du siehst passende Türen. Welche Ordner jemand öffnen darf, bleibt unklar.",
+    "rueckblick": "Die App hat typische Türen für Dateien geprüft. Wer Ordner öffnen darf, bleibt unklar.",
+    "kachel": "Teilt jemand Dateien?",
+    "kurz": "Hinweise auf Freigaben finden",
+    "bild": "📁"
+  },
+  {
+    "id": "webseiten",
+    "titel": "Wo läuft eine Webseite?",
+    "satz": "Viele Geräte haben eine kleine Webseite für ihre Einstellungen, zum Beispiel der Router. Die App sucht sie und liest die Überschrift.",
+    "wann": "Gut, wenn du die Einstellungsseite von einem Gerät suchst.",
+    "dauer_geraet": "Dauert nur ein paar Sekunden.",
+    "dauer_netz": "Dauert meist ein, zwei Minuten.",
+    "argumente": [
+      "-p",
+      "80,443,8000,8080,8443",
+      "--script",
+      "http-title",
+      "-T4"
+    ],
+    "frage": "Wo könnte eine Webseite sein?",
+    "erwartung": "Du siehst passende Türen und manchmal den Seitentitel. Die Seite muss keine Einstellungsseite sein.",
+    "rueckblick": "Die App hat nach Webseiten gesucht. Der Titel allein verrät nicht, ob du dort Einstellungen ändern kannst.",
+    "kachel": "Wo ist die Webseite?",
+    "kurz": "Seitentitel suchen",
+    "bild": "🌐"
+  },
+  {
+    "id": "drucker",
+    "titel": "Wo sind Drucker?",
+    "satz": "Die App schaut nach Türen, die meistens zu einem Drucker gehören. Gedruckt wird dabei nichts.",
+    "wann": "Gut, wenn du die Adresse von deinem Drucker brauchst.",
+    "dauer_geraet": "Dauert nur ein paar Sekunden.",
+    "dauer_netz": "Dauert meist ein, zwei Minuten.",
+    "argumente": [
+      "-p",
+      "515,631,9100",
+      "-T4"
+    ],
+    "frage": "Welches Gerät könnte ein Drucker sein?",
+    "erwartung": "Du siehst typische Drucker-Türen. Auch andere Geräte können diese Türen nutzen.",
+    "rueckblick": "Die App hat typische Drucker-Türen geprüft. Auch andere Geräte nutzen sie.",
+    "kachel": "Wo ist mein Drucker?",
+    "kurz": "Typische Drucker-Türen finden",
+    "bild": "🖨️"
+  },
+  {
+    "id": "kameras",
+    "titel": "Gibt es Kameras im Netz?",
+    "satz": "Die App schaut nach Türen, über die Kameras oft ihr Bild senden. Sie schaut sich kein Bild an.",
+    "wann": "Gut, wenn du wissen willst, ob eine Kamera in deinem Netz ist.",
+    "dauer_geraet": "Dauert meist unter einer Minute.",
+    "dauer_netz": "Dauert meist ein paar Minuten.",
+    "argumente": [
+      "-sV",
+      "-p",
+      "554,8554,34567,37777",
+      "-T4"
+    ],
+    "frage": "Welches Gerät könnte eine Kamera sein?",
+    "erwartung": "Du siehst typische Kamera-Türen. Manche Kameras nutzen andere Türen oder nur das Internet. Sie fehlen dann.",
+    "rueckblick": "Die App hat typische Kamera-Türen geprüft. Kein Fund heißt nicht, dass es keine Kamera gibt.",
+    "kachel": "Gibt es hier Kameras?",
+    "kurz": "Typische Kamera-Türen finden",
+    "bild": "📷"
+  },
+  {
+    "id": "smarthome",
+    "titel": "Wo sind Fernseher und Smart-Home-Geräte?",
+    "satz": "Die App schaut nach Türen von Streaming-Geräten, Lautsprechern und Smart-Home-Zentralen.",
+    "wann": "Gut, wenn du herausfinden willst, welche schlauen Geräte bei dir mitreden.",
+    "dauer_geraet": "Dauert meist unter einer Minute.",
+    "dauer_netz": "Dauert meist ein paar Minuten.",
+    "argumente": [
+      "-sV",
+      "-p",
+      "1400,1883,8008,8009,8060,8123,8883",
+      "-T4"
+    ],
+    "frage": "Welche Geräte gehören zum Smart Home?",
+    "erwartung": "Du siehst typische Türen, zum Beispiel von Chromecast oder Sonos. Viele Lampen und Steckdosen haben keine offene Tür.",
+    "rueckblick": "Die App hat typische Smart-Home-Türen geprüft. Andere Geräte können fehlen.",
+    "kachel": "Was ist hier smart?",
+    "kurz": "Fernseher, Lautsprecher, Zentralen",
+    "bild": "💡"
+  },
+  {
+    "id": "zertifikat",
+    "titel": "Hat die Webseite ein Schloss?",
+    "satz": "Die App schaut nach verschlüsselten Webseiten und liest ihren Ausweis, das Zertifikat.",
+    "wann": "Gut, wenn dein Browser bei deinem Router oder Server vor dem Zertifikat warnt.",
+    "dauer_geraet": "Dauert meist unter einer Minute.",
+    "dauer_netz": "Dauert meist ein paar Minuten.",
+    "argumente": [
+      "-p",
+      "443,8443",
+      "--script",
+      "ssl-cert",
+      "-T4"
+    ],
+    "frage": "Verschlüsselt das Gerät seine Webseite?",
+    "erwartung": "Du siehst, für wen der Ausweis gilt und wie lange. Bei Geräten zu Hause ist er oft selbst gemacht. Dann warnt der Browser.",
+    "rueckblick": "Die App hat nach verschlüsselten Webseiten gesucht. Ein Ausweis allein heißt nicht, dass die Seite sicher ist.",
+    "kachel": "Hat die Webseite ein Schloss?",
+    "kurz": "Ausweis (Zertifikat) lesen",
+    "bild": "🔒"
+  },
+  {
+    "id": "rundum",
+    "titel": "Rundum-Check",
+    "satz": "Die App prüft die 1000 häufigsten Türen, fragt nach Programmen und lässt vorsichtige Standard-Skripte laufen.",
+    "wann": "Gut, wenn du über ein einzelnes Gerät möglichst viel auf einmal wissen willst.",
+    "dauer_geraet": "Dauert meist ein paar Minuten.",
+    "dauer_netz": "Dauert im ganzen Netz sehr lange. Nimm besser ein einzelnes Gerät.",
+    "argumente": [
+      "-sV",
+      "--script",
+      "(default) and not (dos or exploit or brute or external or broadcast)",
+      "-T4"
+    ],
+    "frage": "Was verrät das Gerät über sich?",
+    "erwartung": "Du siehst offene Türen, Programme und zusätzliche Hinweise der Skripte. Seltene Türen können fehlen.",
+    "rueckblick": "Die App hat 1000 häufige Türen, Programme und Standard-Skripte geprüft. Seltene Türen können fehlen.",
+    "kachel": "Alles auf einen Blick",
+    "kurz": "Rundum-Check für ein Gerät",
+    "bild": "🔎"
+  },
+  {
+    "id": "windows_update",
+    "titel": "Fehlt ein wichtiges Windows-Update?",
+    "satz": "Die App fragt Windows-Geräte, ob das Update MS17-010 fehlt. Durch diese Lücke verbreitete sich 2017 die Schadsoftware WannaCry. Die App nutzt sie nicht aus.",
+    "wann": "Gut bei alten Windows-Computern und im Übungslab.",
+    "dauer_geraet": "Dauert nur ein paar Sekunden.",
+    "dauer_netz": "Dauert meist ein, zwei Minuten.",
+    "argumente": [
+      "-p",
+      "445",
+      "--script",
+      "smb-vuln-ms17-010",
+      "-T4"
+    ],
+    "frage": "Fehlt das Windows-Update MS17-010?",
+    "erwartung": "Meldet das Skript eine Lücke, steht das Gerät ganz oben. Ohne Meldung heißt es nur: Diese eine Lücke wurde nicht gefunden.",
+    "rueckblick": "Die App hat nur nach der Lücke MS17-010 gefragt. Andere Lücken wurden nicht geprüft.",
+    "kachel": "Fehlt ein Windows-Update?",
+    "kurz": "Nach einer bekannten Lücke fragen",
+    "bild": "🩹"
+  },
+  {
+    "id": "spiele",
+    "titel": "Läuft hier ein Spieleserver?",
+    "satz": "Die App schaut nach Türen von bekannten Spieleservern, zum Beispiel Minecraft.",
+    "wann": "Gut, wenn du deinen eigenen Server suchst oder wissen willst, ob er erreichbar ist.",
+    "dauer_geraet": "Dauert meist unter einer Minute.",
+    "dauer_netz": "Dauert meist ein paar Minuten.",
+    "argumente": [
+      "-sV",
+      "-p",
+      "7777,25565,27015,30120",
+      "-T4"
+    ],
+    "frage": "Läuft hier ein Spieleserver?",
+    "erwartung": "Du siehst typische Türen von Spieleservern. Viele Spiele nutzen UDP oder andere Türen und fehlen dann.",
+    "rueckblick": "Die App hat typische TCP-Türen von Spieleservern geprüft. UDP wurde nicht geprüft.",
+    "kachel": "Läuft ein Spieleserver?",
+    "kurz": "Zum Beispiel Minecraft",
+    "bild": "🎮"
+  },
+  {
+    "id": "speicher",
+    "titel": "Gibt es einen Netzwerkspeicher?",
+    "satz": "Die App schaut nach Türen, die ein Netzwerkspeicher (NAS) oft benutzt.",
+    "wann": "Gut, wenn du deine Fotos und Sicherungen im Netz suchst.",
+    "dauer_geraet": "Dauert meist unter einer Minute.",
+    "dauer_netz": "Dauert meist ein paar Minuten.",
+    "argumente": [
+      "-sV",
+      "-p",
+      "548,873,2049,5000,5001",
+      "-T4"
+    ],
+    "frage": "Welches Gerät könnte ein Netzwerkspeicher sein?",
+    "erwartung": "Du siehst typische Türen. Auch andere Geräte können sie nutzen.",
+    "rueckblick": "Die App hat typische NAS-Türen geprüft. Auch andere Geräte nutzen sie.",
+    "kachel": "Wo ist der Netzwerkspeicher?",
+    "kurz": "NAS-Geräte finden",
+    "bild": "💾"
+  },
+  {
+    "id": "datenbank",
+    "titel": "Ist eine Datenbank offen?",
+    "satz": "Die App schaut nach Türen von bekannten Datenbanken. Den Inhalt liest sie nicht.",
+    "wann": "Gut, wenn du selbst einen Server oder ein Bastelprojekt betreibst.",
+    "dauer_geraet": "Dauert meist unter einer Minute.",
+    "dauer_netz": "Dauert meist ein paar Minuten.",
+    "argumente": [
+      "-sV",
+      "-p",
+      "1433,3306,5432,6379,27017",
+      "-T4"
+    ],
+    "frage": "Ist eine Datenbank erreichbar?",
+    "erwartung": "Du siehst Programm und oft die Version. Datenbanken sollten selten für alle im Netz offen sein.",
+    "rueckblick": "Die App hat fünf bekannte Datenbank-Türen geprüft. Andere Datenbanken können fehlen.",
+    "kachel": "Ist eine Datenbank offen?",
+    "kurz": "MySQL, Redis und andere",
+    "bild": "🗄️"
+  },
+  {
+    "id": "versteckt",
+    "titel": "Versteckt sich das Gerät?",
+    "satz": "Manche Geräte antworten nicht auf den ersten Ruf. Die App prüft die 100 häufigsten Türen trotzdem.",
+    "wann": "Gut, wenn ein Gerät an ist, die App es aber nicht findet.",
+    "dauer_geraet": "Dauert meist unter einer Minute.",
+    "dauer_netz": "Dauert im ganzen Netz sehr lange. Nimm besser ein einzelnes Gerät.",
+    "argumente": [
+      "-Pn",
+      "-F",
+      "-T4"
+    ],
+    "frage": "Sind Türen offen, obwohl das Gerät schweigt?",
+    "erwartung": "Das Gerät steht immer in der Liste, auch wenn es die Adresse gar nicht gibt. Nur offene Türen beweisen, dass jemand da ist.",
+    "rueckblick": "Die App hat ohne vorherigen Ruf geprüft. Ein Eintrag ohne offene Türen beweist nicht, dass es das Gerät gibt.",
+    "kachel": "Versteckt sich das Gerät?",
+    "kurz": "Prüfen, auch wenn es schweigt",
+    "bild": "🙈"
+  }
+]

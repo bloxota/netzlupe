@@ -1,0 +1,19 @@
+{
+  "seiten": [
+    {"titel": "NVD: genau diese Version", "url": "https://nvd.nist.gov/vuln/search?keyword={beides}&resultType=records", "nur_profi": false},
+    {"titel": "NVD: alles zu diesem Programm", "url": "https://nvd.nist.gov/vuln/search?keyword={programm}&resultType=records", "nur_profi": false},
+    {"titel": "CISA: Wird gerade etwas davon ausgenutzt?", "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog?search={programm}&field_date_added_wrapper=all&field_cve=&sort_by=field_date_added&items_per_page=20&url=", "nur_profi": false},
+    {"titel": "Exploit-DB: Ist öffentlich ein Exploit bekannt?", "url": "https://www.exploit-db.com/search?q={beides}", "nur_profi": true}
+  ],
+  "hersteller": [
+    {"programm": "nginx", "titel": "Hersteller: Sicherheitsseite von nginx", "url": "https://nginx.org/en/security_advisories.html"},
+    {"programm": "openssh", "titel": "Hersteller: Sicherheitsseite von OpenSSH", "url": "https://www.openssh.com/security.html"},
+    {"programm": "apache httpd", "titel": "Hersteller: Sicherheitsseite von Apache", "url": "https://httpd.apache.org/security_report.html"},
+    {"programm": "samba", "titel": "Hersteller: Sicherheitsseite von Samba", "url": "https://www.samba.org/samba/history/security.html"},
+    {"programm": "postgresql", "titel": "Hersteller: Sicherheitsseite von PostgreSQL", "url": "https://www.postgresql.org/support/security/"},
+    {"programm": "mariadb", "titel": "Hersteller: Sicherheitsseite von MariaDB", "url": "https://mariadb.com/kb/en/security/"},
+    {"programm": "mysql", "titel": "Hersteller: Sicherheitsseite von Oracle (MySQL)", "url": "https://www.oracle.com/security-alerts/"},
+    {"programm": "microsoft", "titel": "Hersteller: Sicherheitsseite von Microsoft", "url": "https://msrc.microsoft.com/update-guide/"}
+  ],
+  "hersteller_unbekannt": {"titel": "Sicherheitsseite des Herstellers suchen (DuckDuckGo)", "url": "https://duckduckgo.com/?q={programm}%20security%20advisories"}
+}

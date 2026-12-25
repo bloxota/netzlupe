@@ -1,0 +1,383 @@
+[
+  {
+    "titel": "Webseite (HTTP)",
+    "namen": [
+      "http",
+      "http-proxy",
+      "http-alt"
+    ],
+    "ports": [
+      "80/tcp",
+      "8080/tcp",
+      "8000/tcp"
+    ],
+    "was": "Das Gerät zeigt eine Webseite, zum Beispiel für seine Einstellungen.",
+    "beispiel": "Ein Schaufenster: Jeder im Netz kann hineinschauen. Was du dort sagst, können andere aber mithören.",
+    "normal": "Ja, bei Routern, Druckern und Smart-Home-Geräten.",
+    "achten": "HTTP ist nicht verschlüsselt. Gibt es eine Anmeldung, sollte dort ein eigenes, gutes Passwort stehen.",
+    "stufe": "normal",
+    "grund": "Viele Geräte zu Hause haben so eine Seite.",
+    "tun": [
+      "Öffne die Seite im Browser und schau, zu welchem Gerät sie gehört.",
+      "Ändere das Passwort, falls noch das vom Werk gilt.",
+      "Schau in den Einstellungen nach Updates."
+    ]
+  },
+  {
+    "titel": "Verschlüsselte Webseite (HTTPS)",
+    "namen": [
+      "https",
+      "https-alt"
+    ],
+    "ports": [
+      "443/tcp",
+      "8443/tcp"
+    ],
+    "was": "Eine Webseite, bei der die Übertragung verschlüsselt ist. Wie ein Brief im verschlossenen Umschlag.",
+    "beispiel": "Ein Schaufenster mit Flüsterraum: Du kannst etwas sagen, und unterwegs hört niemand mit.",
+    "normal": "Ja, das ist weit verbreitet.",
+    "achten": "Auch hier gilt: eigenes, gutes Passwort und Updates einspielen.",
+    "stufe": "normal",
+    "grund": "Das ist die übliche, verschlüsselte Art.",
+    "tun": [
+      "Schau in den Einstellungen des Geräts nach Updates.",
+      "Nutze ein eigenes, langes Passwort."
+    ]
+  },
+  {
+    "titel": "Namensdienst (DNS)",
+    "namen": [
+      "domain"
+    ],
+    "ports": [
+      "53/tcp",
+      "53/udp"
+    ],
+    "was": "Das Telefonbuch im Netz. Es findet zu einem Namen die passende Adresse.",
+    "beispiel": "Du kennst den Namen von einem Freund, aber nicht seine Hausnummer. Also fragst du die Auskunft. Genau das macht DNS für Geräte.",
+    "normal": "Ja, beim Router. Bei anderen Geräten eher selten.",
+    "achten": "Läuft das nicht auf dem Router, überlege, wer es eingerichtet hat, zum Beispiel einen Werbeblocker.",
+    "stufe": "normal",
+    "grund": "Fast jeder Router macht das.",
+    "tun": [
+      "Beim Router musst du nichts tun.",
+      "Bei einem anderen Gerät: Frag, wer es eingerichtet hat."
+    ]
+  },
+  {
+    "titel": "Windows-Grunddienst",
+    "namen": [
+      "msrpc",
+      "netbios-ssn",
+      "netbios-ns"
+    ],
+    "ports": [
+      "135/tcp",
+      "137/udp",
+      "139/tcp"
+    ],
+    "was": "Damit sprechen Windows-Computer im Netz miteinander.",
+    "beispiel": "Der Empfang in einem Büro: Hier fragen andere Computer nach, in welches Zimmer sie müssen.",
+    "normal": "Ja, bei Windows-Computern im Heimnetz.",
+    "achten": "Diese Tür sollte nur zu Hause offen sein, nicht ins Internet.",
+    "stufe": "normal",
+    "grund": "Das gehört zu Windows dazu.",
+    "tun": [
+      "Halte Windows mit Updates aktuell.",
+      "Lass die Windows-Firewall eingeschaltet."
+    ]
+  },
+  {
+    "titel": "Dateifreigabe (SMB)",
+    "namen": [
+      "microsoft-ds"
+    ],
+    "ports": [
+      "445/tcp"
+    ],
+    "was": "Damit teilen Geräte Ordner und Drucker.",
+    "beispiel": "Ein gemeinsamer Schrank im Flur: Du legst etwas hinein, und die anderen holen es heraus. Ein Schloss legt fest, wer daran darf.",
+    "normal": "Ja, bei Windows-Computern und Netzwerkfestplatten.",
+    "achten": "Schau, welche Ordner geteilt sind und ob ein Passwort nötig ist. Diese Tür sollte nie ins Internet offen sein.",
+    "stufe": "normal",
+    "grund": "Das ist im Heimnetz üblich.",
+    "tun": [
+      "Schau nach, welche Ordner geteilt sind, und beende Freigaben, die niemand braucht.",
+      "Halte das Gerät mit Updates aktuell."
+    ]
+  },
+  {
+    "titel": "Drucker",
+    "namen": [
+      "ipp",
+      "printer",
+      "jetdirect"
+    ],
+    "ports": [
+      "631/tcp",
+      "515/tcp",
+      "9100/tcp"
+    ],
+    "was": "Hier nimmt ein Drucker Aufträge an.",
+    "beispiel": "Ein Briefkasten am Drucker: Du wirfst dein Blatt hinein, und er druckt es aus.",
+    "normal": "Ja, wenn das Gerät ein Drucker ist oder einen teilt.",
+    "achten": "Auch Drucker brauchen ab und zu Updates.",
+    "stufe": "normal",
+    "grund": "Drucker im Netz arbeiten so.",
+    "tun": [
+      "Schau beim Hersteller nach Updates für den Drucker."
+    ]
+  },
+  {
+    "titel": "Fernsteuerung per Text (SSH)",
+    "namen": [
+      "ssh"
+    ],
+    "ports": [
+      "22/tcp"
+    ],
+    "was": "Damit steuert man ein Gerät aus der Ferne, verschlüsselt und mit Textbefehlen.",
+    "beispiel": "Ein geheimes Telefon zum Gerät: Du sagst einen Befehl, und das Gerät macht ihn. Mithören kann unterwegs niemand.",
+    "normal": "Ja, wenn es jemand bewusst eingeschaltet hat, zum Beispiel bei einem Raspberry Pi.",
+    "achten": "Weißt du, wer es eingeschaltet hat? Wichtig ist ein starkes Passwort oder besser ein Schlüssel.",
+    "stufe": "anschauen",
+    "grund": "Wer das Passwort kennt oder errät, kann das Gerät steuern.",
+    "tun": [
+      "Brauchst du es nicht, schalte SSH ab.",
+      "Sonst: starkes Passwort oder Schlüssel nutzen und Updates einspielen."
+    ]
+  },
+  {
+    "titel": "Windows-Fernsteuerung (RDP)",
+    "namen": [
+      "ms-wbt-server"
+    ],
+    "ports": [
+      "3389/tcp"
+    ],
+    "was": "Damit bedient man einen Windows-Computer von einem anderen Computer aus.",
+    "beispiel": "Du sitzt im Wohnzimmer und benutzt den Computer im Arbeitszimmer, als würdest du davor sitzen.",
+    "normal": "Nur, wenn es jemand bewusst eingeschaltet hat.",
+    "achten": "Brauchst du es nicht, schalte den Remotedesktop in den Windows-Einstellungen aus.",
+    "stufe": "anschauen",
+    "grund": "Darüber lässt sich der ganze Computer steuern.",
+    "tun": [
+      "Brauchst du es nicht, schalte den Remotedesktop ab.",
+      "Sonst: starkes Passwort und Windows-Updates."
+    ]
+  },
+  {
+    "titel": "Bildschirm-Fernsteuerung (VNC)",
+    "namen": [
+      "vnc"
+    ],
+    "ports": [
+      "5900/tcp"
+    ],
+    "was": "Damit sieht und steuert man den Bildschirm eines anderen Geräts.",
+    "beispiel": "Jemand schaut dir über die Schulter und kann auch deine Maus bewegen. Gut, wenn du Hilfe willst. Nicht gut, wenn du nichts davon weißt.",
+    "normal": "Nur, wenn es jemand bewusst eingeschaltet hat.",
+    "achten": "Prüfe, ob ein starkes Passwort gesetzt ist. Brauchst du es nicht, schalte es ab.",
+    "stufe": "anschauen",
+    "grund": "Andere könnten mitsehen, wenn das Passwort schwach ist.",
+    "tun": [
+      "Brauchst du es nicht, beende oder entferne das Programm.",
+      "Sonst: starkes Passwort setzen."
+    ]
+  },
+  {
+    "titel": "Dateiübertragung (FTP)",
+    "namen": [
+      "ftp"
+    ],
+    "ports": [
+      "21/tcp"
+    ],
+    "was": "Eine alte Art, Dateien zu verschicken.",
+    "beispiel": "Du verschickst ein Paket und schreibst das Passwort außen drauf. Das Paket kommt an, aber jeder unterwegs kann das Passwort lesen.",
+    "normal": "Manchmal bei Netzwerkfestplatten, Druckern oder Routern.",
+    "achten": "Normales FTP verschlüsselt das Passwort nicht. Brauchst du es nicht, schalte es ab.",
+    "stufe": "anschauen",
+    "grund": "Passwörter können dabei mitgelesen werden.",
+    "tun": [
+      "Brauchst du es nicht, schalte FTP in den Einstellungen des Geräts ab.",
+      "Sonst: Nimm eine verschlüsselte Art, zum Beispiel SFTP."
+    ]
+  },
+  {
+    "titel": "Datenbank",
+    "namen": [
+      "mysql",
+      "postgresql",
+      "ms-sql-s",
+      "mongodb",
+      "mongod",
+      "redis"
+    ],
+    "ports": [
+      "3306/tcp",
+      "5432/tcp",
+      "1433/tcp",
+      "27017/tcp",
+      "6379/tcp"
+    ],
+    "was": "Ein Programm, das viele Daten geordnet speichert. Wie ein großer Karteischrank.",
+    "beispiel": "Die Kartei in einer Bücherei: Dort steht, wer welches Buch hat. Nicht jeder Besucher soll darin blättern.",
+    "normal": "Selten zu Hause. Eher, wenn jemand programmiert oder einen Server betreibt.",
+    "achten": "Frag, wer sie eingerichtet hat. Sie sollte ein Passwort haben und nicht für das ganze Netz offen sein.",
+    "stufe": "anschauen",
+    "grund": "In Datenbanken liegen oft wichtige Daten.",
+    "tun": [
+      "Frag, wer die Datenbank braucht.",
+      "Lass sie nur auf dem eigenen Computer lauschen, wenn niemand sonst sie nutzt.",
+      "Setze ein starkes Passwort und spiele Updates ein."
+    ]
+  },
+  {
+    "titel": "Alte Fernsteuerung (Telnet)",
+    "namen": [
+      "telnet"
+    ],
+    "ports": [
+      "23/tcp"
+    ],
+    "was": "Eine sehr alte Art, Geräte aus der Ferne zu steuern.",
+    "beispiel": "Du rufst dein Passwort laut über die Straße. Dein Gerät hört es, aber alle anderen auch.",
+    "normal": "Heute kaum noch. Manche alten Router und Kameras nutzen es.",
+    "achten": "Am besten abschalten. Geht das nicht, frag jemanden, der sich auskennt.",
+    "stufe": "hilfe",
+    "grund": "Telnet verschlüsselt nichts, auch keine Passwörter.",
+    "tun": [
+      "Schalte Telnet in den Einstellungen des Geräts ab.",
+      "Findest du die Einstellung nicht, frag jemanden, der sich auskennt.",
+      "Gibt es keine Updates mehr, denk über ein neues Gerät nach."
+    ]
+  },
+  {
+    "titel": "Android-Entwicklerzugang (ADB)",
+    "namen": [
+      "adb"
+    ],
+    "ports": [
+      "5555/tcp"
+    ],
+    "was": "Damit steuern Entwickler ein Android-Gerät, zum Beispiel eine TV-Box.",
+    "beispiel": "Der Werkstatt-Eingang: praktisch für Leute, die etwas bauen. Sonst sollte er zu sein.",
+    "normal": "Nein, nur wenn gerade jemand Apps entwickelt.",
+    "achten": "Schalte in den Entwickleroptionen des Geräts das Debugging aus.",
+    "stufe": "hilfe",
+    "grund": "Darüber kann man oft das ganze Gerät steuern.",
+    "tun": [
+      "Schalte auf dem Gerät das Debugging in den Entwickleroptionen aus.",
+      "Starte danach diese Prüfung noch einmal."
+    ]
+  },
+  {
+    "titel": "Docker-Steuerung ohne Schutz",
+    "namen": [
+      "docker"
+    ],
+    "ports": [
+      "2375/tcp"
+    ],
+    "was": "Damit steuert man Docker. Das ist ein Programm, das andere Programme in Kisten verpackt laufen lässt.",
+    "beispiel": "Eine Schaltzentrale, bei der die Tür offen steht. Wer hineingeht, kann alle Knöpfe drücken.",
+    "normal": "Nein, offen im Netz sollte das nicht sein.",
+    "achten": "Bitte die Person um Hilfe, die Docker eingerichtet hat.",
+    "stufe": "hilfe",
+    "grund": "An dieser Tür gibt es normalerweise keine Passwortabfrage.",
+    "tun": [
+      "Zeig das der Person, die Docker eingerichtet hat.",
+      "Der Zugang gehört abgeschaltet oder mit Zertifikaten geschützt."
+    ]
+  },
+  {
+    "titel": "Windows-Fernwartung (WinRM)",
+    "namen": [
+      "wsman",
+      "winrm"
+    ],
+    "ports": [
+      "5985/tcp",
+      "5986/tcp",
+      "47001/tcp"
+    ],
+    "was": "Damit verwaltet man Windows-Computer aus der Ferne, meistens in Firmen.",
+    "beispiel": "Der Hausmeister hat ein Telefon in jedem Haus. Er ruft an und lässt etwas einstellen, ohne selbst vorbeizukommen.",
+    "normal": "Bei Windows-Servern ja. Bei einem Computer zu Hause eher selten.",
+    "achten": "Weißt du, wer es eingeschaltet hat? Wichtig ist ein starkes Passwort.",
+    "stufe": "anschauen",
+    "grund": "Wer das Passwort kennt, kann den Computer verwalten.",
+    "tun": [
+      "Brauchst du es nicht, schalte die Windows-Remoteverwaltung ab.",
+      "Sonst: starkes Passwort nutzen und Windows-Updates einspielen."
+    ]
+  },
+  {
+    "titel": "Kamera-Bild (RTSP)",
+    "namen": [
+      "rtsp"
+    ],
+    "ports": [
+      "554/tcp",
+      "8554/tcp",
+      "34567/tcp",
+      "37777/tcp"
+    ],
+    "was": "Darüber senden Kameras und Videorekorder oft ihr Bild.",
+    "beispiel": "Ein Fenster, durch das man in ein Zimmer schauen kann. Du willst wissen, wer davorsteht.",
+    "normal": "Bei einer eigenen Kamera ja.",
+    "achten": "Gehört die Kamera dir? Ist das Passwort vom Werk noch eingestellt?",
+    "stufe": "anschauen",
+    "grund": "Kameras zeigen private Räume.",
+    "tun": [
+      "Finde heraus, welches Gerät das ist.",
+      "Ändere das Passwort vom Werk und spiele Updates ein.",
+      "Kennst du die Kamera nicht, frag jemanden, der sich auskennt."
+    ]
+  },
+  {
+    "titel": "Smart-Home-Nachrichten (MQTT)",
+    "namen": [
+      "mqtt",
+      "secure-mqtt"
+    ],
+    "ports": [
+      "1883/tcp",
+      "8883/tcp"
+    ],
+    "was": "Darüber schicken sich Smart-Home-Geräte kurze Nachrichten.",
+    "beispiel": "Ein Schwarzes Brett: Sensoren hängen Zettel auf, Lampen lesen sie.",
+    "normal": "Bei einer eigenen Smart-Home-Zentrale ja.",
+    "achten": "Ohne Passwort kann jeder im Netz mitlesen.",
+    "stufe": "anschauen",
+    "grund": "Oft ist kein Passwort eingestellt.",
+    "tun": [
+      "Schalte in deiner Smart-Home-Zentrale ein Passwort ein.",
+      "Nutzt du es nicht, schalte es ab."
+    ]
+  },
+  {
+    "titel": "Streaming und Smart Home",
+    "namen": [
+      "castv2",
+      "ajp13-cast"
+    ],
+    "ports": [
+      "1400/tcp",
+      "8008/tcp",
+      "8009/tcp",
+      "8060/tcp",
+      "8123/tcp"
+    ],
+    "was": "Hier hören oft Fernseher, Lautsprecher oder eine Smart-Home-Zentrale zu.",
+    "beispiel": "Eine Fernbedienung, die über das WLAN funktioniert.",
+    "normal": "Bei Fernsehern, Lautsprechern und Smart-Home-Zentralen ja.",
+    "achten": "Kennst du das Gerät?",
+    "stufe": "normal",
+    "grund": "Solche Geräte sind in vielen Haushalten.",
+    "tun": [
+      "Halte das Gerät mit Updates aktuell."
+    ]
+  }
+]

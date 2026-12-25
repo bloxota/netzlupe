@@ -1,0 +1,146 @@
+[
+  [
+    "Betriebssystem",
+    "Das Grundprogramm eines Geräts, zum Beispiel Windows, Android oder Linux. Es ist wie der Hausmeister: Es sorgt dafür, dass alles andere läuft."
+  ],
+  [
+    "Browser",
+    "Das Programm, mit dem du Webseiten ansiehst, zum Beispiel Firefox, Chrome oder Edge. Wie ein Fenster ins Internet."
+  ],
+  [
+    "CVE",
+    "Eine Nummer für eine bekannte Sicherheitslücke. Wie ein Aktenzeichen, damit alle von derselben Lücke sprechen."
+  ],
+  [
+    "CVSS",
+    "Eine Note von 0 bis 10 für Sicherheitslücken. Je höher, desto schlimmer kann die Lücke sein."
+  ],
+  [
+    "DNS",
+    "Die Auskunft im Netz. Du sagst einen Namen, zum Beispiel „fritz.box“, und bekommst die passende IP-Adresse."
+  ],
+  [
+    "Dienst",
+    "Ein Programm, das hinter einer Tür (Port) auf Besuch wartet und etwas anbietet, zum Beispiel eine Webseite. Wie ein Schalter bei der Post."
+  ],
+  [
+    "Erkannt oder vermutet",
+    "Erkannt heißt, dass die App eine Antwort ausgewertet hat. Vermutet heißt, dass sie sich an der Türnummer orientiert. Auch eine Antwort kann täuschen."
+  ],
+  [
+    "Exploit",
+    "Ein Programm oder Trick, der eine Sicherheitslücke ausnutzt. Wie ein nachgemachter Schlüssel für ein kaputtes Schloss."
+  ],
+  [
+    "Firewall",
+    "Ein Türsteher für dein Gerät oder Netz. Sie entscheidet, wer anklopfen darf und wer keine Antwort bekommt."
+  ],
+  [
+    "Gefiltert",
+    "Ein Filter kann Anfragen oder Antworten aufhalten. Stell dir vor, du klingelst am Gartentor und hörst nichts. Du weißt nicht, ob die Haustür offen ist."
+  ],
+  [
+    "Gerät",
+    "Ein Gerät ist zum Beispiel dein Handy, ein Drucker oder ein Router. Stell es dir als Haus vor. Die Adresse führt zum Haus, die Tür zu einem Angebot darin."
+  ],
+  [
+    "HTTP und HTTPS",
+    "So sprechen Browser und Webseiten miteinander. HTTP ist wie eine Postkarte: Unterwegs kann jeder mitlesen. HTTPS ist wie ein Brief im Umschlag."
+  ],
+  [
+    "Hersteller",
+    "Die Firma, die den Netzwerk-Chip im Gerät gebaut hat. Das ist nicht immer die Firma, die auf dem Gerät steht."
+  ],
+  [
+    "IP-Adresse",
+    "Die Hausnummer eines Geräts im Netz, zum Beispiel 192.168.178.20. Sie kann sich ab und zu ändern."
+  ],
+  [
+    "Lasttest",
+    "Man prüft, ob ein Dienst viele Besucher auf einmal schafft. Wie eine Brücke, über die man zur Probe viele Autos fahren lässt. Nur mit Erlaubnis des Besitzers. Mehr steht in der Profi-Anleitung."
+  ],
+  [
+    "MAC-Adresse",
+    "Eine Kennung der Netzwerkkarte, ein bisschen wie ein Nummernschild. Handys benutzen oft absichtlich wechselnde Kennungen. Dann ist der Hersteller unbekannt."
+  ],
+  [
+    "NSE-Skript",
+    "Ein kleines Zusatzprogramm für Nmap, das etwas Bestimmtes genauer prüft."
+  ],
+  [
+    "Netz (Netzwerk)",
+    "Geräte, die miteinander verbunden sind. Wie eine Straße, in der jedes Haus eine eigene Nummer hat."
+  ],
+  [
+    "Nmap",
+    "Das bekannte, kostenlose Programm, das hier im Hintergrund die Prüfung macht. Netzlupe ist nur die Oberfläche dafür."
+  ],
+  [
+    "Npcap",
+    "Eine Ergänzung für Windows. Damit kann Nmap direkt mit der Netzwerkkarte sprechen."
+  ],
+  [
+    "Offen",
+    "An dieser Tür nimmt ein Programm Anfragen an. Wie bei einer Bibliothek mit offener Tür darfst du deshalb noch lange nicht in jeden Raum."
+  ],
+  [
+    "Ping",
+    "Ein kurzes „Bist du da?“ an ein Gerät. Wie einmal klingeln. Manche Geräte antworten absichtlich nicht."
+  ],
+  [
+    "Port",
+    "Ein Port ist wie eine Tür an einem Haus. Jedes Gerät hat 65.535 nummerierte Türen für TCP und noch einmal so viele für UDP. Die meisten sind zu."
+  ],
+  [
+    "Router",
+    "Das Gerät, das dein Zuhause mit dem Internet verbindet. Wie eine Poststelle: Es verteilt alles an die richtige Adresse."
+  ],
+  [
+    "SMB",
+    "Damit teilen Geräte Ordner im Netz. Wie ein gemeinsamer Schrank im Flur."
+  ],
+  [
+    "SSH",
+    "Eine Fernsteuerung mit Textbefehlen. Wie ein Telefon zum Gerät, bei dem unterwegs niemand mithören kann."
+  ],
+  [
+    "Scan",
+    "Eine Prüfung im Netz. Die App klopft an Türen und schreibt auf, wo jemand antwortet."
+  ],
+  [
+    "Schwachstelle",
+    "Ein Fehler in einem Programm, durch den jemand etwas tun kann, das er nicht darf. Wie ein Schloss, das klemmt."
+  ],
+  [
+    "TCP und UDP",
+    "Zwei Arten, Daten zu verschicken. TCP ist wie ein Telefongespräch: Beide sagen erst Hallo. UDP ist wie eine Postkarte: abschicken und hoffen, dass sie ankommt."
+  ],
+  [
+    "Telnet",
+    "Eine sehr alte Fernsteuerung ohne Verschlüsselung. Wie ein Passwort, das du laut über die Straße rufst."
+  ],
+  [
+    "Traceroute",
+    "Zeigt, über welche Stationen Daten zum Ziel reisen. Wie die Haltestellen einer Buslinie."
+  ],
+  [
+    "Update",
+    "Eine neue, verbesserte Fassung eines Programms. Updates schließen oft Sicherheitslücken."
+  ],
+  [
+    "Verschlüsselung",
+    "Eine Geheimschrift für Daten. Nur wer den passenden Schlüssel hat, kann sie lesen."
+  ],
+  [
+    "Version",
+    "Die Nummer der Ausgabe eines Programms, wie die Auflage bei einem Buch. Daran sieht man, wie alt es ist."
+  ],
+  [
+    "WLAN",
+    "Ein Netz ohne Kabel. Die Daten gehen per Funk zum Router."
+  ],
+  [
+    "Zertifikat",
+    "Der Ausweis einer Webseite. Der Browser prüft damit, ob er mit der richtigen Seite spricht."
+  ]
+]
